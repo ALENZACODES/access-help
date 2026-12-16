@@ -11,7 +11,7 @@ import type { Lang } from './plainTerms';
  */
 export const SUGGEST_UI = {
   en: { didYouMean: (words: string): string => `Did you mean: ${words}?` },
-  fr: { didYouMean: (words: string): string => fixFrench(`Vouliez-vous dire : ${words} ?`) },
+  fr: { didYouMean: (words: string): string => fixFrench(`Vouliez-vous dire\u00A0: ${words}\u202F?`) },
 } as const;
 
 /** Shortest words are not corrected: too many words are one letter away from them. */

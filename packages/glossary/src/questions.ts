@@ -13,35 +13,35 @@ import { escapeHtml } from './text';
 const RAW_QUESTIONS: Readonly<Record<string, Readonly<Record<Lang, string>>>> = {
   'step-free-entrance': {
     en: 'Is there an entrance with no steps? Where is it?',
-    fr: 'Y a-t-il une entrée sans marche? Où se trouve-t-elle?',
+    fr: 'Y a-t-il une entrée sans marche\u202F? Où se trouve-t-elle\u202F?',
   },
   'automatic-door': {
     en: 'Does the main door open automatically? How do I start it?',
-    fr: 'La porte principale s’ouvre-t-elle automatiquement? Comment la faire fonctionner?',
+    fr: 'La porte principale s’ouvre-t-elle automatiquement\u202F? Comment la faire fonctionner\u202F?',
   },
   'clear-door-width': {
     en: 'How wide is the clear opening of the door?',
-    fr: 'Quelle est la largeur libre de l’ouverture de la porte?',
+    fr: 'Quelle est la largeur libre de l’ouverture de la porte\u202F?',
   },
   ramp: {
     en: 'Is there a ramp? How long is it?',
-    fr: 'Y a-t-il une rampe? Quelle est sa longueur?',
+    fr: 'Y a-t-il une rampe\u202F? Quelle est sa longueur\u202F?',
   },
   elevator: {
     en: 'Is there an elevator? Which floors does it reach?',
-    fr: 'Y a-t-il un ascenseur? Quels étages dessert-il?',
+    fr: 'Y a-t-il un ascenseur\u202F? Quels étages dessert-il\u202F?',
   },
   'grab-bar': {
     en: 'Are there grab bars in the washroom? Where are they?',
-    fr: 'Y a-t-il des barres d’appui dans les toilettes? Où sont-elles?',
+    fr: 'Y a-t-il des barres d’appui dans les toilettes\u202F? Où sont-elles\u202F?',
   },
   'accessible-washroom': {
     en: 'Is there an accessible washroom? Is it on the same floor as the entrance?',
-    fr: 'Y a-t-il une toilette accessible? Est-elle au même étage que l’entrée?',
+    fr: 'Y a-t-il une toilette accessible\u202F? Est-elle au même étage que l’entrée\u202F?',
   },
   'accessible-parking': {
     en: 'Is there accessible parking? How far is it from the entrance?',
-    fr: 'Y a-t-il du stationnement accessible? À quelle distance de l’entrée se trouve-t-il?',
+    fr: 'Y a-t-il du stationnement accessible\u202F? À quelle distance de l’entrée se trouve-t-il\u202F?',
   },
 };
 

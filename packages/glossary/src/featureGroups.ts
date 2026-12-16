@@ -30,7 +30,7 @@ export const GROUP_UI = {
   fr: {
     legend: 'Choix rapides',
     names: { arriving: 'Arriver', 'getting-in': 'Entrer', 'moving-inside': 'Se déplacer à l’intérieur', 'washroom-stop': 'Arrêt aux toilettes' },
-    label: (name: string): string => fixFrench(`Choisir les caractéristiques pour : ${name}`),
+    label: (name: string): string => fixFrench(`Choisir les caractéristiques pour\u00A0: ${name}`),
   },
 } as const;
 

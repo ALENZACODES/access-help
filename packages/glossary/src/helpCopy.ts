@@ -54,7 +54,7 @@ const RAW: readonly RawTopic[] = [
   {
     id: 'age',
     kind: 'about',
-    title: { en: 'How old is the information?', fr: 'Quel âge a l’information?' },
+    title: { en: 'How old is the information?', fr: 'Quel âge a l’information\u202F?' },
     body: {
       en: ['We note when a source is more than a year old.', 'Older information may have changed.', 'Ask the place before you go.'],
       fr: ['Nous signalons quand une source a plus d’un an.', 'Une information plus ancienne a peut-être changé.', 'Posez la question au lieu avant de vous déplacer.'],

@@ -88,7 +88,7 @@ export function describeChange(c: FeatureChange, lang: Lang): string {
   const term = lookupTerm(c.termId, lang).term;
   const text =
     lang === 'fr'
-      ? `${c.placeName} : ${term} est passé de « ${stateText(c.from, lang)} » à « ${stateText(c.to, lang)} ».`
+      ? `${c.placeName}\u00A0: ${term} est passé de «\u202F${stateText(c.from, lang)}\u202F» à «\u202F${stateText(c.to, lang)}\u202F».`
       : `${c.placeName}: ${term} changed from ${stateText(c.from, lang)} to ${stateText(c.to, lang)}.`;
   return lang === 'fr' ? fixFrench(text) : text;
 }
