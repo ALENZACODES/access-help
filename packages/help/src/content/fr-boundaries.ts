@@ -267,7 +267,7 @@ export const FR_BOUNDARIES: Record<string, FrenchBoundary> = {
     ],
     doesNot: [
       "Calculer une prestation, une quote-part ou une subvention.",
-      "Recommander un fauteuil roulant, un coussin ou un fournisseur.",
+      "Recommander un fauteuil, un coussin ou un fournisseur.",
       "Lister les services de préposés comme un programme actuel d’un organisme. Ce statut n’est pas contrôlé.",
     ],
     dataUses: ["Descriptions incluses et un lien vers des sites publics. Aucune donnée d’admissibilité et aucun montant de prestation."],

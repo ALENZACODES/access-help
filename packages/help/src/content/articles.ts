@@ -514,7 +514,7 @@ const ARTICLE_DRAFTS = [
         {
           heading: "What is refused",
           paragraphs: [
-            "Do not tell someone how to transfer, how to manage their bladder, bowel, or skin, which wheelchair to buy, or whether they qualify for a programme.",
+            "Do not tell someone how to transfer, how to manage their bladder, bowel, or skin, which chair to buy, or whether they qualify for a programme.",
             "There is no inbox and no mentor matching. A peer programme run by another organisation is a separate service. The App may link to an organisation's site. It does not replace a peer-matching programme.",
             "A French tip waits for a French-speaking reviewer. It does not wait longer on purpose, and it is not run through machine translation.",
           ],
@@ -787,7 +787,7 @@ const ARTICLE_DRAFTS = [
           heading: "The four prototype labels",
           paragraphs: [
             "prototype sample means the record is for the prototype and has not been checked on site.",
-            "SEEDED-OPEN-DATA means the record came from a named open dataset. The licence and the download date belong on the record. An open-data wheelchair tag is a mapper's or an agency's statement, not a measurement by the App.",
+            "SEEDED-OPEN-DATA means the record came from a named open dataset. The licence and the download date belong on the record. An open-data accessibility tag is a mapper's or an agency's statement, not a measurement by the App.",
             "COMMUNITY-REPORTED means a person reported it. It is not a surveyed measurement.",
             "the restricted status would require evidence this prototype does not create. You should not see the restricted status on a prototype record.",
             "Canonical tiers, from the shared schema, are 0, 1, 2, 3, 4, and E. They are not the same list as the four prototype labels. A prototype record may carry prototype sample on tier 0 or 1, or SEEDED-OPEN-DATA on tier 0. It cannot carry the restricted status or tier 3. COMMUNITY-REPORTED is tier 2 and is not used on a prototype record.",
@@ -810,7 +810,7 @@ const ARTICLE_DRAFTS = [
           heading: "Les quatre étiquettes du prototype",
           paragraphs: [
             "prototype sample veut dire que la fiche sert au prototype et n’a pas été contrôlée sur place.",
-            "SEEDED-OPEN-DATA veut dire que la fiche vient d’un jeu de données ouvertes nommé. La licence et la date de téléchargement appartiennent à la fiche. Une étiquette de données ouvertes sur un fauteuil roulant est une déclaration d’une personne cartographe ou d’un organisme, pas une mesure de l’application.",
+            "SEEDED-OPEN-DATA veut dire que la fiche vient d’un jeu de données ouvertes nommé. La licence et la date de téléchargement appartiennent à la fiche. Une étiquette de données ouvertes sur un fauteuil est une déclaration d’une personne cartographe ou d’un organisme, pas une mesure de l’application.",
             "COMMUNITY-REPORTED veut dire qu’une personne l’a signalé. Ce n’est pas une mesure d’enquête.",
             "the restricted status exigerait une preuve que ce prototype ne crée pas. Vous ne devriez pas voir the restricted status sur une fiche de prototype.",
             "Les niveaux canoniques, du schéma partagé, sont 0, 1, 2, 3, 4 et E. Ce n’est pas la même liste que les quatre étiquettes de prototype. Une fiche de prototype peut porter prototype sample au niveau 0 ou 1, ou SEEDED-OPEN-DATA au niveau 0. Elle ne peut pas porter the restricted status ni le niveau 3. COMMUNITY-REPORTED est le niveau 2 et n’est pas utilisé sur une fiche de prototype.",
@@ -905,7 +905,7 @@ const ARTICLE_DRAFTS = [
     ],
     doesNot: [
       "Calculate a benefit, a copay, or a grant.",
-      "Recommend a wheelchair, a cushion, or a supplier.",
+      "Recommend a mobility device, a cushion, or a supplier.",
       "List attendant services as a current programme. That status is not independently checked.",
     ],
     synonyms: {
@@ -936,7 +936,7 @@ const ARTICLE_DRAFTS = [
           paragraphs: [
             "Use the official page for a programme, then talk to that programme or to a community legal clinic. 211 Ontario (https://211ontario.ca/) lists community services. The App does not copy 211's database.",
             "This help article does not print benefit amounts. Amounts change, and a figure without your household details would be misleading.",
-            "The App does not recommend a wheelchair or a cushion, and it does not promise that a funder will pay.",
+            "The App does not recommend a mobility device or a cushion, and it does not promise that a funder will pay.",
           ],
         },
         {
@@ -957,7 +957,7 @@ const ARTICLE_DRAFTS = [
           paragraphs: [
             "Utilisez la page officielle d’un programme, puis parlez à ce programme ou à une clinique juridique communautaire. 211 Ontario (https://211ontario.ca/) liste des services communautaires. L’application ne copie pas la base de 211.",
             "Cet article d’aide n’imprime pas de montants de prestations. Les montants changent, et un chiffre sans les détails de votre ménage serait trompeur.",
-            "L’application ne recommande pas un fauteuil roulant ou un coussin, et elle ne promet pas qu’un bailleur paiera.",
+            "L’application ne recommande pas un fauteuil ou un coussin, et elle ne promet pas qu’un bailleur paiera.",
           ],
         },
         {

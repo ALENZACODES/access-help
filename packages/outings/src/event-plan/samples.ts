@@ -24,7 +24,7 @@ export const SAMPLE_EVENT_SOURCES: readonly EventOutingSource[] = [
     unknownItems: [
       item("entrance.inUse", "Entrance in use for this event", "Entrée utilisée pour cet événement"),
       item("washroom.openDuringEvent", "Accessible washroom open during the event", "Toilettes accessibles ouvertes pendant l’événement"),
-      item("seating.viewingPosition", "Where the wheelchair viewing positions are", "Emplacement des places pour fauteuil roulant"),
+      item("seating.viewingPosition", "Where the accessible viewing positions are", "Emplacement des places accessibles"),
       item("quiet.space", "Quiet space available", "Espace calme offert"),
       item("arrival.dropOff", "Drop-off point", "Point de débarquement"),
     ],
