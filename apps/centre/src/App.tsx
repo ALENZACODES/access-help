@@ -280,7 +280,7 @@ function ArticleRoute({ language, packSavedAt }: { language: Language; packSaved
         <h1>{t("articleWithheldTitle")}</h1>
         <p>{t("articleWithheldBody")}</p>
         <p>
-          <Link to="/">{t("openHelp")}</Link>
+          <Link className="min-target" to="/">{t("openHelp")}</Link>
         </p>
       </>
     );
