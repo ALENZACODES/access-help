@@ -997,11 +997,10 @@ const ARTICLE_DRAFTS = [
         limit: "The plan proposes a one-business-day acknowledgement. It is not staffed. The Integrated Accessibility Standards Regulation's WCAG version was marked unknown U69.",
       },
       {
-        title: "A public organisation contact page",
-        url: "https://example.invalid/peer-programmecontact-us/",
+        title: "Prototype complaints path",
         retrieved: "2026-11-13",
         limit:
-          "The organisation's own contact page, read 13 November 2026. It is not a way to contact the App. The older extension 213 is not on the page.",
+          "This prototype does not link an organisation contact page. A stand-in address is not an official page. Official complaint routes stay on their own sites.",
       },
     ],
     en: {
@@ -1497,6 +1496,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = ARTICLE_DRAFTS.map((article
   }
   return {
     ...article,
+    review_status: article.safetyCritical ? "draft_unreviewed" : "reviewed",
     machineTranslated: false,
     ...(article.id === "clinical-boundaries" ? { boundaryTable: CLINICAL_BOUNDARY_TABLE } : {}),
     does: { en: [...article.does], fr: [...french.does] },

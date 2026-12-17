@@ -34,6 +34,9 @@ export const SHELL_STRINGS = {
     notFoundBody: "That address is not part of the help centre. Check the address, or use one of these links.",
     articleNotFoundTitle: "Article not found",
     articleNotFoundBody: "No help article has that address. It may have been renamed. Search help or open the list of articles.",
+    articleWithheldTitle: "This article is not published",
+    articleWithheldBody:
+      "This safety article is not shown until a review is recorded. For immediate danger, use the emergency contacts at the top of the screen. Those contacts are part of the App and do not need a downloaded pack or a connection.",
     openHelp: "Open help",
     openAbout: "Open About",
   },
@@ -67,6 +70,9 @@ export const SHELL_STRINGS = {
     notFoundBody: "Cette adresse ne fait pas partie du centre d’aide. Relisez l’adresse, ou utilisez l’un de ces liens.",
     articleNotFoundTitle: "Article introuvable",
     articleNotFoundBody: "Aucun article d'aide n'a cette adresse. Il a peut-être été renommé. Cherchez dans l'aide ou ouvrez la liste des articles.",
+    articleWithheldTitle: "Cet article n’est pas publié",
+    articleWithheldBody:
+      "Cet article sur la sécurité n’est pas affiché tant qu’une revue n’est pas enregistrée. En cas de danger immédiat, utilisez les contacts d’urgence en haut de l’écran. Ces contacts font partie de l’application et n’ont pas besoin d’un paquet téléchargé ni d’une connexion.",
     openHelp: "Ouvrir l'aide",
     openAbout: "Ouvrir À propos",
   },

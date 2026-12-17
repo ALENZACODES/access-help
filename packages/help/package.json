@@ -6,6 +6,7 @@
   "description": "In-app help centre for the App: plain-language English and French articles, search, and an on-device cache.",
   "exports": {
     ".": "./src/index.ts",
+    "./emergency-contacts": "./src/emergency-contacts.ts",
     "./ui": "./src/ui/index.ts"
   },
   "scripts": {

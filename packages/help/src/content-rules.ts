@@ -29,6 +29,29 @@ export interface ContentDefect {
   detail: string;
 }
 
+const BLOCKED_OFFICIAL_HOSTS = new Set(["example.invalid", "example.com", "example.org", "example.net", "localhost"]);
+
+/** Why an address cannot be cited as an official page. Null when the address is acceptable. */
+export function officialUrlIssue(url: string): string | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return "URL does not parse.";
+  }
+  if (parsed.protocol !== "https:") return "Official URLs use https.";
+  if (parsed.username || parsed.password) return "URL must not include a login.";
+  const host = parsed.hostname.toLowerCase();
+  if (!host.includes(".") || BLOCKED_OFFICIAL_HOSTS.has(host) || host.endsWith(".invalid")) {
+    return "URL is not an official public address.";
+  }
+  return null;
+}
+
+function urlsInText(text: string): string[] {
+  return [...text.matchAll(/https?:\/\/[^\s)>\]]+/g)].map((match) => match[0]!.replace(/[.,;]+$/, ""));
+}
+
 function tableBlob(article: HelpArticle, language: Language): string {
   const table = article.boundaryTable?.[language];
   if (!table) {
@@ -139,8 +162,37 @@ export function auditArticles(articles: readonly HelpArticle[]): ContentDefect[]
         });
       }
     }
+    if (article.review_status !== "reviewed" && article.review_status !== "draft_unreviewed") {
+      defects.push({ articleId: article.id, rule: "review-status", detail: "review_status must be reviewed or draft_unreviewed." });
+    }
+    if (article.safetyCritical && article.review_status === "reviewed" && !article.translation.en.reviewer) {
+      defects.push({
+        articleId: article.id,
+        rule: "review-status",
+        detail: "A reviewed safety article needs a named reviewer before it can be shown.",
+      });
+    }
+    if (!article.safetyCritical && article.review_status !== "reviewed") {
+      defects.push({
+        articleId: article.id,
+        rule: "review-status",
+        detail: "A general help article that is shown needs review_status reviewed.",
+      });
+    }
     if (article.safetyCritical && article.translation.en.state === "reviewed" && article.translation.en.reviewer === null) {
       defects.push({ articleId: article.id, rule: "clinical-review", detail: "Reviewed safety text needs a reviewer." });
+    }
+    for (const language of ["en", "fr"] as const) {
+      const readable = [article[language].summary, ...article[language].sections.flatMap((section) => section.paragraphs)]
+        .join(" ")
+        .trim();
+      if (readable.length < 80) {
+        defects.push({
+          articleId: article.id,
+          rule: "readable-body",
+          detail: `${language} body needs a non-empty summary and paragraphs a person can read.`,
+        });
+      }
     }
     const text = combined(article);
     for (const rule of OVERCLAIM_PATTERNS) {
@@ -181,6 +233,18 @@ export function auditArticles(articles: readonly HelpArticle[]): ContentDefect[]
       }
       if (source.limit.fr === source.limit.en) {
         defects.push({ articleId: article.id, rule: "source-language", detail: "A French source limit must not be a copy of the English limit." });
+      }
+      if (source.url) {
+        const issue = officialUrlIssue(source.url);
+        if (issue) {
+          defects.push({ articleId: article.id, rule: "official-url", detail: `${source.url} ${issue}` });
+        }
+      }
+    }
+    for (const url of urlsInText(text)) {
+      const issue = officialUrlIssue(url);
+      if (issue) {
+        defects.push({ articleId: article.id, rule: "official-url", detail: `${url} ${issue}` });
       }
     }
   }

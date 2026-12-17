@@ -41,6 +41,27 @@ body {
   margin: 0;
 }
 
+.emergency-contacts {
+  margin-top: 0.75rem;
+  max-width: 46rem;
+}
+
+.emergency-label {
+  font-weight: 700;
+  margin: 0;
+}
+
+.emergency-contacts p,
+.emergency-contacts li,
+.emergency-contacts a {
+  overflow-wrap: anywhere;
+}
+
+.emergency-contacts ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
 .prototype,
 .build,
 .offline {
