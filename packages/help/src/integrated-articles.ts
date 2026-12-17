@@ -2,7 +2,7 @@ import { HELP_ARTICLES } from "./content/articles.js";
 import type { HelpArticle } from "./types.js";
 
 // App-authored integration guides. These are editorial explanations, not on-site verification.
-const newArticles: HelpArticle[] = [
+const newArticles: Array<Omit<HelpArticle, "review_status">> = [
   {
     id: "reading-record",
     topics: ["records"],
@@ -194,4 +194,7 @@ const newArticles: HelpArticle[] = [
   },
 ];
 
-export const ALL_HELP_ARTICLES: readonly HelpArticle[] = [...HELP_ARTICLES, ...newArticles];
+export const ALL_HELP_ARTICLES: readonly HelpArticle[] = [
+  ...HELP_ARTICLES,
+  ...newArticles.map((article) => ({ ...article, review_status: "reviewed" as const })),
+];

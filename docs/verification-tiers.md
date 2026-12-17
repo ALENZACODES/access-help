@@ -1,6 +1,6 @@
 # Verification tiers
 
-The App keeps two vocabularies. They are not the same list. The canonical list is the one in `ALENZACODES/access-main` `packages/schema` (`docs/verification-tiers.md` and `schema/common/provenance.schema.json` on branch `cursor/schema-package-61db`, read 13 November 2026).
+The App keeps two vocabularies. They are not the same list. The canonical list is the one in `ALENZACODES/access-main` `packages/schema` (`docs/verification-tiers.md` and `schema/common/provenance.schema.json`, read 13 November 2026).
 
 ## Canonical tiers
 

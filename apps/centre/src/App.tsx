@@ -7,6 +7,8 @@ import {
   bundledHelpPack,
   createLanguagePreference,
   htmlLang,
+  isPublicHelpArticle,
+  publicHelpArticles,
   type Language,
 } from "@access/help";
 import { ArticleView, HelpSearch } from "@access/help/ui";
@@ -49,6 +51,7 @@ import {
 import { SettingsView } from "./settings/index.js";
 import { PeerRequestPage } from "./peers/index.js";
 import { EventJourneyView, EventNightHome, EventOpenFileView, EventOrganiserView, EventOutingView } from "./events/index.js";
+import { EmergencyContacts } from "./shell/EmergencyContacts.js";
 import { RouteFocus } from "./shell/RouteFocus.js";
 
 const preference = createLanguagePreference(window.localStorage);
@@ -121,6 +124,7 @@ export function App() {
           <NavLink className="min-target" to="/about">{t("about")}</NavLink>
           <a className="min-target" href="tel:911">{t("call911")}</a>
         </nav>
+        <EmergencyContacts language={language} />
         <div className="languages" role="group" aria-label={t("languageGroup")}>
           <button type="button" aria-pressed={language === "en"} onClick={() => choose("en")}>
             {t("english")}
@@ -150,7 +154,7 @@ export function App() {
                   <Link className="min-target home-onboarding-link" to="/onboarding">{t("onboardingLead")}</Link>
                 </p>
                 <HelpSearch
-                  articles={HELP_ARTICLES}
+                  articles={publicHelpArticles(HELP_ARTICLES)}
                   language={language}
                   query={query}
                   onQueryChange={setQuery}
@@ -256,7 +260,7 @@ function PageNotFound() {
 function ArticleIndex({ language }: { language: Language }) {
   return (
     <ul className="link-list">
-      {HELP_ARTICLES.map((article) => (
+      {publicHelpArticles(HELP_ARTICLES).map((article) => (
         <li key={article.id}>
           <Link to={`/help/${article.id}`}>{article[language].title}</Link>
         </li>
@@ -270,6 +274,17 @@ function ArticleRoute({ language, packSavedAt }: { language: Language; packSaved
   const params = useParams();
   const navigate = useNavigate();
   const article = HELP_ARTICLES.find((item) => item.id === params.id);
+  if (article && !isPublicHelpArticle(article)) {
+    return (
+      <>
+        <h1>{t("articleWithheldTitle")}</h1>
+        <p>{t("articleWithheldBody")}</p>
+        <p>
+          <Link to="/">{t("openHelp")}</Link>
+        </p>
+      </>
+    );
+  }
   if (!article) {
     return (
       <>
@@ -310,6 +325,7 @@ function EventRoute({ language }: { language: Language }) {
 
 function About({ language, packSavedAt }: { language: Language; packSavedAt: string | null }) {
   const articleCount = HELP_ARTICLES.length;
+  const readableCount = publicHelpArticles(HELP_ARTICLES).length;
   const english = language === "en";
   return (
     <article>
@@ -325,7 +341,10 @@ function About({ language, packSavedAt }: { language: Language; packSavedAt: str
       <h2>{english ? "Counts in this repository" : "Comptes dans ce dépôt"}</h2>
       <ul>
         <li>
-          {english ? "Help articles: " : "Articles d'aide : "}{articleCount}, {english ? "tier" : "niveau"} PROTOTYPE-UNVERIFIED
+          {english ? "Help articles: " : "Articles d'aide : "}{articleCount}, {english ? "tier" : "niveau"} PROTOTYPE-UNVERIFIED.{" "}
+          {english
+            ? `${readableCount} can be read. Safety drafts are not listed until a review is recorded.`
+            : `${readableCount} peuvent être lus. Les brouillons sur la sécurité ne sont pas listés tant qu'une revue n'est pas enregistrée.`}
         </li>
         <li>
           {english ? "Demonstration events: " : "Événements de démonstration : "}3,{" "}

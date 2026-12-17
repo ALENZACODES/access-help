@@ -3,6 +3,7 @@ import { HELP_ARTICLES } from "./content/articles.js";
 import { ALL_HELP_ARTICLES } from "./integrated-articles.js";
 import { HELP_LICENCE, SHELL_CONTRACT_VERSION, getHelpForShell, helpShellModule, listHelpForShell, toShellArticle } from "./shell.js";
 import type { HelpArticle } from "./types.js";
+import { isPublicHelpArticle, publicHelpArticles } from "./visibility.js";
 
 const NOW = "2026-11-14T12:00:00.000Z";
 
@@ -15,7 +16,8 @@ describe("help shell adapter", () => {
     for (const locale of ["en", "fr"] as const) {
       const result = await helpShellModule.list({ locale, offline: true, nowIso: NOW });
       expect(result).toMatchObject({ moduleId: "help", availability: "ready", liveStatus: "unavailable" });
-      expect(result.items).toHaveLength(ALL_HELP_ARTICLES.length);
+      expect(result.items).toHaveLength(publicHelpArticles(ALL_HELP_ARTICLES).length);
+      expect(result.items.some((item) => item.id === "crisis-support")).toBe(false);
       for (const item of result.items) {
         const article = ALL_HELP_ARTICLES.find((candidate) => candidate.id === item.id)!;
         expect(item.locale).toBe(locale);
@@ -26,6 +28,8 @@ describe("help shell adapter", () => {
         expect(item.provenance.prototype_label).toBe("PROTOTYPE-UNVERIFIED");
         expect(item.provenance.tier).toBe(0);
         expect(item.translationState).toBe(article.translation[locale].state);
+        expect(item.review_status).toBe(article.review_status);
+        expect(isPublicHelpArticle(article)).toBe(true);
       }
     }
   });
@@ -47,8 +51,11 @@ describe("help shell adapter", () => {
   it("leaves out an article with no dated source instead of giving it a date", () => {
     const undated: HelpArticle = { ...HELP_ARTICLES[0]!, sources: [] };
     expect(toShellArticle(undated, "en", NOW)).toBeNull();
-    const result = listHelpForShell({ locale: "en", offline: false, nowIso: NOW }, [undated, HELP_ARTICLES[1]!]);
-    expect(result.items.map((item) => item.id)).toEqual([HELP_ARTICLES[1]!.id]);
+    const kept = HELP_ARTICLES.find((article) => article.id === "labels")!;
+    const result = listHelpForShell({ locale: "en", offline: false, nowIso: NOW }, [undated, kept]);
+    expect(result.items.map((item) => item.id)).toEqual(["labels"]);
+    const hidden = getHelpForShell("get-help-now", { locale: "en", offline: true, nowIso: NOW });
+    expect(hidden).toMatchObject({ availability: "empty", item: null, messageKey: "help.withheld" });
   });
 
   it("searches in the screen language and returns an empty ready list for no match", () => {

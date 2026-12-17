@@ -7,6 +7,12 @@ export type TranslationState =
   | "draft_awaiting_clinical_review"
   | "reviewed";
 
+/**
+ * Whether a help article may be shown.
+ * `draft_unreviewed` safety text stays hidden. `reviewed` general help is readable.
+ */
+export type ReviewStatus = "reviewed" | "draft_unreviewed";
+
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];
@@ -53,6 +59,11 @@ export interface HelpArticle {
   topics: string[];
   /** Safety, emergency, health, or legal boundary text. */
   safetyCritical: boolean;
+  /**
+   * Publication gate. Unreviewed clinical and safety articles stay hidden.
+   * General help that is approved to read is `reviewed`.
+   */
+  review_status: ReviewStatus;
   /** What the App does, in the article's own words. Required in English and French. */
   does: Record<Language, string[]>;
   /** What the App does not do. Required in English and French. */

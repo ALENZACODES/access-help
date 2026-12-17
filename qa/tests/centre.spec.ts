@@ -51,10 +51,27 @@ test("help search, article, and back work by keyboard", async ({ page }) => {
   await expectNoSeriousAxeViolations(page);
 });
 
-test("French crisis article shows French boundaries and the clinical note", async ({ page }) => {
+test("unreviewed safety articles stay hidden and emergency contacts stay on screen", async ({ page }) => {
   await page.goto("/");
+  const contacts = page.getByRole("region", { name: "Emergency contacts" });
+  await expect(contacts).toBeVisible();
+  await expect(contacts).toContainText("911");
+  await expect(contacts).toContainText("9-8-8");
+  await expect(contacts).toContainText("811");
+  await expect(contacts).toContainText("211");
+  await expect(contacts).toContainText("1-866-531-2600");
+  await expect(contacts).toContainText("1-800-268-9017");
+  await expect(page.getByRole("link", { name: "Crisis support" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Get help now" })).toHaveCount(0);
+  await page.goto("/help/crisis-support");
+  await expect(page.getByRole("heading", { name: "This article is not published" })).toBeVisible();
+  await expect(page.getByText("Ask you to type suicidal thoughts into the App.")).toHaveCount(0);
   await page.getByRole("button", { name: "Français" }).click();
-  await page.getByRole("link", { name: "Soutien en cas de crise" }).click();
+  await expect(page.getByRole("region", { name: "Contacts d’urgence" })).toContainText("9-8-8");
+  await expect(page.getByRole("heading", { name: "Cet article n’est pas publié" })).toBeVisible();
+  await expect(page.getByText("Vous demander d’écrire des idées suicidaires dans l’application.")).toHaveCount(0);
+  await page.goto("/");
+  await page.getByRole("link", { name: "Étiquettes et inconnus" }).click();
   const doesNotHeading = page.getByRole("heading", {
     name: "Ce que l\u2019application ne fait pas",
     exact: true,
@@ -64,11 +81,6 @@ test("French crisis article shows French boundaries and the clinical note", asyn
   expect(headingText).toBe("Ce que l\u2019application ne fait pas");
   expect(headingText).toContain("\u2019");
   expect(headingText).not.toContain("'");
-  await expect(page.getByText("Vous demander d’écrire des idées suicidaires dans l’application.")).toBeVisible();
-  await expect(page.getByText("Ask you to type suicidal thoughts into the App.")).toHaveCount(0);
-  await expect(page.getByText(/pas un conseil personnel/)).toBeVisible();
-  await expect(page.getByText(/révision clinique/)).toBeVisible();
-  await expect(page.getByText("Description du service seulement. L’application n’exploite pas le 9-8-8.")).toBeVisible();
   await expectNoSeriousAxeViolations(page);
 });
 
@@ -117,37 +129,36 @@ test("directory, events, and safety have no registration or tip form", async ({ 
   await expectNoSeriousAxeViolations(page);
 });
 
-test("clinical boundaries are a table with equipment and benefits", async ({ page }) => {
+test("the unreviewed clinical boundaries article is not shown", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Clinical boundaries" }).click();
-  const table = page.getByRole("table", { name: /Clinical boundaries/ });
-  await expect(table).toBeVisible();
-  await expect(table.locator("th[scope='col']")).toHaveCount(4);
-  await expect(table.locator("th[scope='row']")).toHaveCount(10);
-  await expect(table.getByRole("rowheader", { name: "Equipment" })).toBeVisible();
-  await expect(table.getByRole("rowheader", { name: "Benefits and funding" })).toBeVisible();
-  await expect(table.getByText("The default is no change.").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Clinical boundaries" })).toHaveCount(0);
+  await page.goto("/help/clinical-boundaries");
+  await expect(page.getByRole("heading", { name: "This article is not published" })).toBeVisible();
+  await expect(page.getByRole("table", { name: /Clinical boundaries/ })).toHaveCount(0);
+  await expect(page.getByText("The default is no change.")).toHaveCount(0);
   await expectNoSeriousAxeViolations(page);
   await page.getByRole("button", { name: "Français" }).click();
-  const french = page.getByRole("table", { name: /Limites cliniques/ });
-  await expect(french.getByRole("rowheader", { name: "Équipement" })).toBeVisible();
-  await expect(french.getByRole("rowheader", { name: "Prestations et financement" })).toBeVisible();
-  await expect(french.getByRole("rowheader", { name: "Dysréflexie autonome" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cet article n’est pas publié" })).toBeVisible();
+  await expect(page.getByRole("table", { name: /Limites cliniques/ })).toHaveCount(0);
   await expectNoSeriousAxeViolations(page);
 });
 
-test("the boundaries table scroller is keyboard reachable at 320px", async ({ page }) => {
+test("emergency contacts stay on screen and can be reached at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
-  await page.getByRole("link", { name: "Clinical boundaries" }).click();
-  const region = page.getByRole("region", { name: /Clinical boundaries/ });
-  await region.focus();
-  await expect(region).toBeFocused();
+  const region = page.getByRole("region", { name: "Emergency contacts" });
+  await expect(region).toBeVisible();
+  await expect(region).toContainText("911");
+  const call = region.getByRole("link", { name: "911" });
+  await call.focus();
+  await expect(call).toBeFocused();
   await expectNoSeriousAxeViolations(page);
   await page.getByRole("button", { name: "Français" }).click();
-  const french = page.getByRole("region", { name: /Limites cliniques/ });
-  await french.focus();
-  await expect(french).toBeFocused();
+  const french = page.getByRole("region", { name: "Contacts d’urgence" });
+  await expect(french).toContainText("9-8-8");
+  const frenchCall = french.getByRole("link", { name: "911" });
+  await frenchCall.focus();
+  await expect(frenchCall).toBeFocused();
   await expectNoSeriousAxeViolations(page);
 });
 
@@ -156,10 +167,10 @@ test("the phone width does not scroll sideways", async ({ page }) => {
   await page.goto("/");
   const wider = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   expect(wider).toBe(false);
-  await page.getByRole("link", { name: "Clinical boundaries" }).click();
-  const tableWider = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
-  expect(tableWider).toBe(false);
-  await expect(page.getByRole("table", { name: /Clinical boundaries/ })).toBeVisible();
+  await page.goto("/help/labels");
+  const articleWider = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+  expect(articleWider).toBe(false);
+  await expect(page.getByRole("heading", { name: "Labels and unknowns" })).toBeVisible();
 });
 
 test("practice review does not publish health advice or store a crisis", async ({ page }) => {

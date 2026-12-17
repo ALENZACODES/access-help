@@ -1,6 +1,7 @@
 import { ALL_HELP_ARTICLES } from "./integrated-articles.js";
 import { searchArticles } from "./search.js";
-import type { HelpArticle, Language, TranslationState } from "./types.js";
+import type { HelpArticle, Language, ReviewStatus, TranslationState } from "./types.js";
+import { isPublicHelpArticle } from "./visibility.js";
 
 /**
  * Adapter for the access-main shell route `/help`.
@@ -40,6 +41,7 @@ export interface ShellHelpArticle {
   locale: Language;
   /** Extra field. The shell ignores it. A French draft is not reviewed until a reviewer is recorded. */
   translationState: TranslationState;
+  review_status: ReviewStatus;
   provenance: ShellProvenance;
 }
 
@@ -73,6 +75,7 @@ export function toShellArticle(article: HelpArticle, locale: Language, storedAt:
     title: article[locale].title,
     locale,
     translationState: article.translation[locale].state,
+    review_status: article.review_status,
     provenance: {
       source_name: HELP_SOURCE_NAME,
       source_url: null,
@@ -88,8 +91,9 @@ export function toShellArticle(article: HelpArticle, locale: Language, storedAt:
 }
 
 export function listHelpForShell(ctx: HelpShellContext, articles: readonly HelpArticle[] = ALL_HELP_ARTICLES): HelpShellResult {
+  const visible = articles.filter(isPublicHelpArticle);
   const text = ctx.query?.trim() ?? "";
-  const chosen = text ? searchArticles(articles, text, ctx.locale).map((hit) => hit.article) : [...articles];
+  const chosen = text ? searchArticles(visible, text, ctx.locale).map((hit) => hit.article) : [...visible];
   const items = chosen
     .map((article) => toShellArticle(article, ctx.locale, ctx.nowIso))
     .filter((item): item is ShellHelpArticle => item !== null);
@@ -115,12 +119,13 @@ export interface HelpShellDetailResult {
 
 export function getHelpForShell(id: string, ctx: HelpShellContext, articles: readonly HelpArticle[] = ALL_HELP_ARTICLES): HelpShellDetailResult {
   const article = articles.find((candidate) => candidate.id === id);
-  const item = article ? toShellArticle(article, ctx.locale, ctx.nowIso) : null;
+  const withheld = Boolean(article && !isPublicHelpArticle(article));
+  const item = article && !withheld ? toShellArticle(article, ctx.locale, ctx.nowIso) : null;
   return {
     moduleId: "help",
     availability: item ? "ready" : "empty",
     item,
-    messageKey: item ? "help.shellReady" : "help.notFound",
+    messageKey: item ? "help.shellReady" : withheld ? "help.withheld" : "help.notFound",
     asOf: item?.provenance.source_date ?? null,
     liveStatus: "unavailable",
   };

@@ -2,6 +2,7 @@ import { createElement as h, useState } from "react";
 import { ALL_HELP_ARTICLES } from "../integrated-articles.js";
 import { searchArticles } from "../search.js";
 import type { HelpArticle, Language } from "../types.js";
+import { isPublicHelpArticle, publicHelpArticles } from "../visibility.js";
 
 const words = {
   en: { search: "Search help", empty: "No matching articles", missing: "Article not found", source: "Source", licence: "Licence", date: "Date", tier: "Tier", unknown: "Unknown", does: "What the App does", doesNot: "What the App does not do", data: "Data used", back: "All help articles" },
@@ -12,7 +13,7 @@ export interface ArticleViewProps { id: string; locale: Language; articles?: rea
 export function ArticleView({ id, locale, articles = ALL_HELP_ARTICLES }: ArticleViewProps) {
   const article = articles.find((entry) => entry.id === id);
   const t = words[locale];
-  if (!article) return h("p", { role: "status" }, t.missing);
+  if (!article || !isPublicHelpArticle(article)) return h("p", { role: "status" }, t.missing);
   const body = article[locale];
   const date = article.sources.map((s) => s.retrieved).sort().at(-1) ?? t.unknown;
   const list = (heading: string, entries: string[]) => h("section", { key: heading }, h("h2", null, heading), h("ul", null, ...entries.map((entry, index) => h("li", { key: index }, entry))));
@@ -32,7 +33,8 @@ export interface HelpSearchProps { locale: Language; articles?: readonly HelpArt
 export function HelpSearch({ locale, articles = ALL_HELP_ARTICLES, articleHref = (id) => `/help/${encodeURIComponent(id)}` }: HelpSearchProps) {
   const [query, setQuery] = useState("");
   const t = words[locale];
-  const results = query.trim() ? searchArticles(articles, query, locale).map((hit) => hit.article) : [...articles];
+  const visible = publicHelpArticles(articles);
+  const results = query.trim() ? searchArticles(visible, query, locale).map((hit) => hit.article) : [...visible];
   return h("section", { lang: locale, "aria-label": t.search },
     h("label", { htmlFor: "help-search-input" }, t.search),
     h("input", { id: "help-search-input", type: "search", value: query, onChange: (event: { target: { value: string } }) => setQuery(event.target.value) }),

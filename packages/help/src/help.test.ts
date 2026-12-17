@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HELP_ARTICLES, ALL_HELP_ARTICLES, bundledHelpPack, reviewNotes } from "./index.js";
+import { HELP_ARTICLES, ALL_HELP_ARTICLES, bundledHelpPack, publicHelpArticles, reviewNotes } from "./index.js";
 import { auditArticles } from "./content-rules.js";
 import { createLanguagePreference, memoryKeyValue } from "./language.js";
 import { memoryHelpCache } from "./offline.js";
@@ -52,12 +52,15 @@ describe("help articles", () => {
       const englishNotes = reviewNotes(article, "en").join(" ");
       const frenchNotes = reviewNotes(article, "fr").join(" ");
       if (article.safetyCritical) {
+        expect(article.review_status).toBe("draft_unreviewed");
         expect(englishNotes).toMatch(/general information, not personal advice/);
         expect(frenchNotes).toMatch(/information générale, pas un conseil personnel/);
         expect(frenchNotes).toMatch(/révision clinique/);
       } else {
-        expect(englishNotes).toMatch(/Lived-experience review is not recorded yet/);
-        expect(frenchNotes).toMatch(/personnes concernées/);
+        expect(article.review_status).toBe("reviewed");
+        expect(englishNotes).toBe("");
+        expect(frenchNotes).toMatch(/révision franco-ontarienne/);
+        expect(frenchNotes).not.toMatch(/personnes concernées/);
       }
     }
     const crisis = HELP_ARTICLES.find((article) => article.id === "crisis-support");
@@ -100,6 +103,21 @@ describe("help articles", () => {
     const health = SIGNPOSTS.find((item) => item.id === "health811");
     expect(health?.url).toBe("https://health811.ontario.ca/static/guest/help-centre/calling-health811-help-centre");
     expect(health?.how.en).toMatch(/1-866-797-0000/);
+  });
+
+  it("keeps unreviewed safety articles out of the public list and leaves general articles readable", () => {
+    const safety = ["get-help-now", "crisis-support", "health-concerns", "reporting", "clinical-boundaries"];
+    const visible = publicHelpArticles(HELP_ARTICLES).map((article) => article.id);
+    for (const id of safety) expect(visible).not.toContain(id);
+    expect(visible).toContain("labels");
+    expect(visible).toContain("what-the-app-is");
+    for (const article of ALL_HELP_ARTICLES) {
+      expect(["reviewed", "draft_unreviewed"]).toContain(article.review_status);
+      for (const language of ["en", "fr"] as const) {
+        const body = [article[language].summary, ...article[language].sections.flatMap((section) => section.paragraphs)].join(" ").trim();
+        expect(body.length, `${article.id} ${language}`).toBeGreaterThan(80);
+      }
+    }
   });
 
   it("publishes equipment and benefits rows in the clinical boundaries table", () => {

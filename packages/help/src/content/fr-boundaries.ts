@@ -300,8 +300,8 @@ export const FR_BOUNDARIES: Record<string, FrenchBoundary> = {
         limit: "Le plan propose un accusé de réception en un jour ouvrable. Ce n’est pas un service doté. La norme d’accessibilité intégrée n’est pas appliquée ici.",
       },
       {
-        title: "Page de contact d’un organisme",
-        limit: "La page de contact propre de l’organisation, lue le 13 novembre 2026. Ce n’est pas un moyen de joindre l’application. L’ancien poste 213 n’est pas sur la page.",
+        title: "Chemin de plainte de ce prototype",
+        limit: "Ce prototype ne lie pas la page de contact d’une organisation. Une adresse fictive n’est pas une page officielle. Les voies de plainte officielles restent sur leurs propres sites.",
       },
     ],
   },
